@@ -1,15 +1,17 @@
 plugins {
-    id "com.github.johnrengelman.shadow" version "5.2.0"
+    id "com.github.johnrengelman.shadow" version "8.1.1"
     id "java"
     id "maven-publish"
     id "jacoco"
+    id "org.sonarqube" version "5.1.0.4882"
 }
 
-version = "0.0.1-SNAPSHOT"
+version = "1.0.0-SNAPSHOT"
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 test {
@@ -18,7 +20,7 @@ test {
 }
 
 jacoco {
-    toolVersion = "0.8.14"
+    toolVersion = "0.8.15"
 }
 
 jacocoTestReport {
@@ -42,20 +44,21 @@ repositories {
 }
 
 dependencies {
-    implementation "org.eclipse.lsp4j:org.eclipse.lsp4j:0.12.0"
-    implementation "org.eclipse.lsp4j:org.eclipse.lsp4j.jsonrpc:0.12.0"
-    implementation "org.apache.groovy:groovy:4.0.5"
-    implementation "com.google.code.gson:gson:2.8.7"
+    implementation "org.eclipse.lsp4j:org.eclipse.lsp4j:0.19.0"
+    implementation "org.eclipse.lsp4j:org.eclipse.lsp4j.jsonrpc:0.19.0"
+    implementation "org.apache.groovy:groovy:5.0.6"
+    implementation "com.google.code.gson:gson:2.13.2"
     implementation "io.github.classgraph:classgraph:4.8.138"
-    implementation "org.slf4j:slf4j-api:2.0.17"
-    implementation "org.slf4j:slf4j-simple:2.0.17"
-    compileOnly "org.projectlombok:lombok:1.18.42"
-    annotationProcessor "org.projectlombok:lombok:1.18.42"
-    testCompileOnly "org.projectlombok:lombok:1.18.42"
-    testAnnotationProcessor "org.projectlombok:lombok:1.18.42"
-    testImplementation "org.junit.jupiter:junit-jupiter-api:5.7.2"
-    testImplementation "org.junit.jupiter:junit-jupiter-params:5.7.2"
-    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.7.2"
+    implementation "org.slf4j:slf4j-api:2.0.18"
+    implementation "org.slf4j:slf4j-simple:2.0.18"
+    compileOnly "org.projectlombok:lombok:1.18.46"
+    annotationProcessor "org.projectlombok:lombok:1.18.46"
+    testCompileOnly "org.projectlombok:lombok:1.18.46"
+    testAnnotationProcessor "org.projectlombok:lombok:1.18.46"
+    testImplementation "org.junit.jupiter:junit-jupiter-api:6.0.3"
+    testImplementation "org.junit.jupiter:junit-jupiter-params:6.0.3"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:6.0.3"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:6.0.3"
 }
 
 publishing {
@@ -87,13 +90,13 @@ publishing {
 // assuming that Moonshine-IDE is checked out in a folder that has the same
 // parent folder as groovy-language-server, copies the built .jar file to the
 // appropriate location
-task deployMoonshine(type: Copy) {
+tasks.register('deployMoonshine', Copy) {
     dependsOn(build)
     from "build/libs/groovy-language-server-all.jar"
     into "../Moonshine-IDE/ide/MoonshineSharedCore/src/elements/groovy-language-server/"
 }
 
-task deployMoonshineTest(type: Copy) {
+tasks.register('deployMoonshineTest', Copy) {
     dependsOn(build)
     from "build/libs/groovy-language-server-all.jar"
     into "../Moonshine-IDE/ide/MoonshineDESKTOPevolved/bin-debug/elements/groovy-language-server/"

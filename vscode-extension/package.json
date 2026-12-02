@@ -38,7 +38,13 @@
     "webpack-cli": "^5.0.1"
   },
   "overrides": {
-    "semver": "7.5.2"
+    "semver": "7.5.2",
+    "brace-expansion": "^2.1.4",
+    "fast-uri": "^3.1.6",
+    "linkify-it": "^5.0.2",
+    "picomatch": "^2.3.2",
+    "tmp": "^0.2.6",
+    "undici": "^7.28.1"
   },
   "activationEvents": [
     "onLanguage:groovy",
